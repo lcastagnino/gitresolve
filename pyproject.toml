@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gitresolve"
+version = "0.1.0"
+description = "AI-powered git merge conflict resolver"
+requires-python = ">=3.9"
+dependencies = [
+    "click>=8.1",
+    "rich>=13.0",
+    "anthropic>=0.40",
+    "openai>=1.0",
+    "httpx>=0.27",
+    "textual>=0.40",
+    "google-genai>=1.0",
+    "tree-sitter>=0.23",
+    "tree-sitter-c-sharp>=0.23",
+    "tree-sitter-python>=0.23",
+    "tree-sitter-javascript>=0.23",
+    "tree-sitter-typescript>=0.23",
+    "tomli-w>=1.0",
+    "tomli>=2.0;python_version<'3.11'",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-mock>=3.12",
+]
+
+[project.scripts]
+gitresolve = "gitresolve.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
